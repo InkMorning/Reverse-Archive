@@ -130,46 +130,68 @@ JADX / Ghidra / Reqable
 
 ---
 
+## 仓库核心文档与工作流
+
+| 模块 | 入口路径 | 内容说明 |
+|---|---|---|
+| **LMD 工作流与笔记归档** | [`LMD/README.md`](./LMD/README.md) | 降低 AI 拒答思路、工作流经验总结及配对图文/录屏归档（[`LMD/assets/`](./LMD/assets/)） |
+| **Inverx Skill** | [`inverx/SKILL.md`](./inverx/SKILL.md) | 受控、可追溯、可断点恢复的分析工作区 Skill 与协议定义 |
+| **预备工作目录模板** | [`脱壳目录构成.zip`](./脱壳目录构成.zip) | 脱壳与分析沙盒目录结构参考压缩包（Git LFS 追踪） |
+
+---
+
 ## 已收录软件索引
 
-当前仓库按软件 Application ID（包名）划分顶层目录，已收录及正在维护的目标软件如下：
+当前仓库按目标软件目录划分顶层隔离，已收录及正在维护的目标软件如下：
 
-| 软件名称 | 应用包名 (目录) | 当前归档内容概览 | 状态 |
+| 软件名称 | 归档目录 | 当前归档内容概览 | 状态 |
 |---|---|---|---|
-| **运动世界校园** | [`com.zjwh.android_wh_physicalfitness/`](./com.zjwh.android_wh_physicalfitness/) | `7.3.92` ~ `7.4.21` 多版本 Frida 脱壳 Dex 归档；`7.3.40` / `7.3.92` 旧版本纯 Python 协议参考实现 | 脱壳持续归档 / 旧版协议停止维护 |
-| **闪动校园** | [`com.huachenjie.shandong_school/`](./com.huachenjie.shandong_school/) | `8.8.5` 客户端 Frida 脱壳 Dex 归档 | 持续归档与分析中 |
+| **运动世界校园** | [`运动世界/`](./运动世界/) | 多版本 Frida 脱壳 Dex 归档；旧版本纯 Python 协议参考实现；详细文档见 [`运动世界/readme.md`](./运动世界/readme.md) | 脱壳持续归档 / 旧版协议停止维护 |
+| **闪动校园** | [`闪动校园/`](./闪动校园/) | 客户端 Frida 脱壳 Dex 归档、旧版本协议参考、Lsp 模块与改包产物；详细文档见 [`闪动校园/README.md`](./闪动校园/README.md) | 持续归档与分析中 |
+| **皮皮喵** | [`皮皮喵/`](./皮皮喵/) | [`脱壳资料/`](./皮皮喵/脱壳资料/)、[`去广告/`](./皮皮喵/去广告/) | 持续归档中 |
+| **不背单词** | [`不背单词/`](./不背单词/) | [`脱壳资料/`](./不背单词/脱壳资料/) | 持续归档中 |
 
 ---
 
 ## 仓库分层架构
 
-为保证多个软件及多版本资料演进互不污染，仓库统一采用「**应用包名 → 逆向阶段 → 客户端版本**」的三级分层结构：
+仓库由「**文档与工作流层**」和「**目标软件归档层**」两部分组成，保持各软件与文档资源互不干扰：
 
 ```text
-Repository Root/
+Reverse-Archive/
 │
-├── README.md                                      # 仓库总览与免责声明
+├── README.md                                      # 仓库总览、导航与免责声明
+├── LICENSE                                        # 开源许可证
+├── .gitignore                                     # 忽略本机环境与临时文件（AGENTS.md / tool.md / 分析/）
+├── .gitattributes                                 # 统一全仓 Git LFS 追踪规则（含 *.apk / 指定 *.zip / *.mp4）
+├── 脱壳目录构成.zip                                # 预备工作目录模板
 │
-├── com.zjwh.android_wh_physicalfitness/           # [软件 A] 运动世界校园
-│   ├── README.md                                  # 软件专属说明与详细技术文档
-│   ├── LICENSE                                    # 开源许可证
-│   ├── 脱壳资料-Frida_Dex_Dump/                    # 原始脱壳资料 (7.3.92 ~ 7.4.21 Dex Dump)
-│   ├── 静态分析/                                   # JADX / IDA / Ghidra 静态分析笔记与特征归档
-│   ├── 动态分析/                                   # Frida Hook 脚本、调用栈追踪与内存分析
-│   └── 旧版本协议参考/                             # 历史版本 (7.3.40 / 7.3.92) 接口与协议参考实现
+├── LMD/                                           # [文档与工作流] 图文与演示视频归档
+│   ├── README.md                                  # 正文默认展示页
+│   └── assets/
+│       ├── images/                                # 01 ~ 10 配对图片
+│       └── videos/                                # demo-result.mp4（Git LFS）
 │
-├── com.huachenjie.shandong_school/                # [软件 B] 闪动校园
+├── inverx/                                        # [工具与 Skill] Inverx 工作区协议与初始化脚本
+│
+├── 运动世界/                                       # [软件 A] 运动世界校园
+│   ├── readme.md                                  # 软件专属说明与详细技术文档
+│   ├── 脱壳资料-Frida_Dex_Dump/                    # 原始脱壳资料
+│   └── 旧版本协议参考/                             # 历史版本接口与协议参考实现
+│
+├── 闪动校园/                                       # [软件 B] 闪动校园
 │   ├── README.md                                  # 软件专属说明文档
-│   ├── 脱壳资料-Frida_Dex_Dump/                    # 原始脱壳资料 (8.8.5 Dex Dump)
-│   ├── 静态分析/                                   # 静态逆向分析资料
-│   ├── 动态分析/                                   # 动态调试与 Hook 脚本
-│   └── 接口与协议/                                 # 接口分析与协议文档
+│   ├── 脱壳资料-Frida_Dex_Dump/                    # 原始脱壳资料
+│   ├── Lsp框架Hook模块(旧版本)/                    # 旧版本 Hook 模块参考
+│   ├── 改包产物/                                   # 改包归档
+│   └── 旧版本协议参考/                             # 历史版本接口与协议参考
 │
-└── <package.name.software_x>/                     # [后续扩展软件]
-    ├── 原始脱壳资料/
-    ├── 静态分析/
-    ├── 动态分析/
-    └── 接口与协议/
+├── 皮皮喵/                                         # [软件 C] 皮皮喵
+│   ├── 脱壳资料/
+│   └── 去广告/
+│
+└── 不背单词/                                       # [软件 D] 不背单词
+    └── 脱壳资料/
 ```
 
 ### 分层规范说明
@@ -177,7 +199,7 @@ Repository Root/
 每个软件子目录内部按逆向分析生命周期划分为四个标准维度：
 
 ```text
-1. 原始脱壳资料 (脱壳资料-Frida_Dex_Dump)
+1. 原始脱壳资料 (脱壳资料-Frida_Dex_Dump / 脱壳资料)
    └── 存放各版本客户端通过 Frida / 内存 Dump 提取的原始 DEX、Native SO 压缩归档包，作为后续分析的基线样本。
 
 2. 静态分析
@@ -194,27 +216,25 @@ Repository Root/
 
 ## 各软件归档详情
 
-### 1. `com.zjwh.android_wh_physicalfitness`（运动世界校园）
+### 1. `运动世界`（`com.zjwh.android_wh_physicalfitness`）
 
-- **原始脱壳资料**（[`com.zjwh.android_wh_physicalfitness/脱壳资料-Frida_Dex_Dump/`](./com.zjwh.android_wh_physicalfitness/脱壳资料-Frida_Dex_Dump/)）：
-  - `运动世界7.3.92-FridaDump.zip`
-  - `运动世界7.3.93-FridaDump.zip`
-  - `运动世界7.4.0-FridaDump.zip`
-  - `运动世界7.4.01-FridaDump.zip`
-  - `运动世界7.4.02-FridaDump.zip`
-  - `运动世界7.4.20-FridaDump.zip`
-  - `运动世界7.4.21-FridaDump.zip`
-- **旧版本协议参考**（[`com.zjwh.android_wh_physicalfitness/旧版本协议参考/`](./com.zjwh.android_wh_physicalfitness/旧版本协议参考/)）：
+- **原始脱壳资料**（[`运动世界/脱壳资料-Frida_Dex_Dump/`](./运动世界/脱壳资料-Frida_Dex_Dump/)）：
+  - `运动世界7.3.92-FridaDump.zip` ~ `运动世界7.4.21-FridaDump.zip`
+- **旧版本协议参考**（[`运动世界/旧版本协议参考/`](./运动世界/旧版本协议参考/)）：
   - `7.3.40/`：单文件解耦 CLI 脚本架构（登录、规则、成绩、排行榜、室外跑/室内锻炼协议参考）
   - `7.3.92/`：模块化协议套件（NetSecKit 4.2.4 纯标准库实现、极验 v4 滑块、GMT 时钟对齐、电子围栏、OBS 轨迹合成与曝光埋点参考）
-  - 详细文档请查阅：[`com.zjwh.android_wh_physicalfitness/README.md`](./com.zjwh.android_wh_physicalfitness/README.md)
+  - 详细文档请查阅：[`运动世界/readme.md`](./运动世界/readme.md)
 
-### 2. `com.huachenjie.shandong_school`（闪动校园）
+### 2. `闪动校园`（`com.huachenjie.shandong_school`）
 
-- **原始脱壳资料**（[`com.huachenjie.shandong_school/脱壳资料-Frida_Dex_Dump/`](./com.huachenjie.shandong_school/脱壳资料-Frida_Dex_Dump/)）：
-  - `闪动校园8.8.5-FridaDump.zip`
-- **分析文档**：
-  - 详细文档请查阅：[`com.huachenjie.shandong_school/README.md`](./com.huachenjie.shandong_school/README.md)
+- **原始脱壳资料**（[`闪动校园/脱壳资料-Frida_Dex_Dump/`](./闪动校园/脱壳资料-Frida_Dex_Dump/)）
+- **其他归档**：[`Lsp框架Hook模块(旧版本)/`](<./闪动校园/Lsp框架Hook模块(旧版本)/>)、[`改包产物/`](./闪动校园/改包产物/)、[`旧版本协议参考/`](./闪动校园/旧版本协议参考/)
+- **分析文档**：详细文档请查阅 [`闪动校园/README.md`](./闪动校园/README.md)
+
+### 3. `皮皮喵` 与 `不背单词`
+
+- **皮皮喵**：[`皮皮喵/脱壳资料/`](./皮皮喵/脱壳资料/)、[`皮皮喵/去广告/`](./皮皮喵/去广告/)
+- **不背单词**：[`不背单词/脱壳资料/`](./不背单词/脱壳资料/)
 
 ---
 
