@@ -134,9 +134,9 @@ JADX / Ghidra / Reqable
 
 | 模块 | 入口路径 | 内容说明 |
 |---|---|---|
+| **教程帖子（Linux.do）** | [https://linux.do/t/topic/3312522](https://linux.do/t/topic/3312522) | 配套逆向与工作流教程原帖 |
 | **LMD 工作流与笔记归档** | [`LMD/README.md`](./LMD/README.md) | 降低 AI 拒答思路、工作流经验总结及配对图文/录屏归档（[`LMD/assets/`](./LMD/assets/)） |
-| **Inverx Skill** | [`inverx/SKILL.md`](./inverx/SKILL.md) | 受控、可追溯、可断点恢复的分析工作区 Skill 与协议定义 |
-| **预备工作目录模板** | [`脱壳目录构成.zip`](./脱壳目录构成.zip) | 脱壳与分析沙盒目录结构参考压缩包（Git LFS 追踪） |
+| **Inverx Skill** | [`skill/inverx/SKILL.md`](./skill/inverx/SKILL.md) | 受控、可追溯、可断点恢复的分析工作区 Skill 与协议定义 |
 
 ---
 
@@ -164,15 +164,15 @@ Reverse-Archive/
 ├── LICENSE                                        # 开源许可证
 ├── .gitignore                                     # 忽略本机环境与临时文件（AGENTS.md / tool.md / 分析/）
 ├── .gitattributes                                 # 统一全仓 Git LFS 追踪规则（含 *.apk / 指定 *.zip / *.mp4）
-├── 脱壳目录构成.zip                                # 预备工作目录模板
 │
 ├── LMD/                                           # [文档与工作流] 图文与演示视频归档
 │   ├── README.md                                  # 正文默认展示页
 │   └── assets/
-│       ├── images/                                # 01 ~ 10 配对图片
+│       ├── images/                                # 01 ~ 11 配对图片
 │       └── videos/                                # demo-result.mp4（Git LFS）
 │
-├── inverx/                                        # [工具与 Skill] Inverx 工作区协议与初始化脚本
+├── skill/                                         # [工具与 Skill]
+│   └── inverx/                                    # Inverx 工作区协议与初始化脚本
 │
 ├── 运动世界/                                       # [软件 A] 运动世界校园
 │   ├── readme.md                                  # 软件专属说明与详细技术文档

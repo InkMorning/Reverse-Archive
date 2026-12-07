@@ -1,6 +1,6 @@
 # 降低 AI 拒答思路与工作流整理
 
-> [返回主仓库总览](../README.md) · [inverx Skill](../inverx/SKILL.md) · [预备工作目录 (脱壳目录构成.zip)](../脱壳目录构成.zip)
+> [返回主仓库总览](../README.md) · [inverx Skill](../skill/inverx/SKILL.md)
 >
 > 在校大四学生，话题仅供参考，不提供破甲，只提供让ai降低拒绝的思路给大家参考，如果有见解不到位的地方请多多包涵，尽可能大白话 :smiling_face_with_tear:
 >
@@ -17,7 +17,7 @@
 
 ![DrivingBench Sandbox 公开帖文截图](assets/images/01-drivingbench-sandbox.png)
 
-![app-optimization-sandbox 工作区界面](assets/images/02-app-optimization-sandbox.png)
+![GPT 默认假设对话截图](assets/images/02-default-assumption.png)
 
 营造“默认假设”。
 
@@ -29,7 +29,7 @@ skill 明确不写任何破甲，制造学习卡–氛围情景营造–降低�
 
 ![会话中途拒绝截图](assets/images/03-session-refusal.png)
 
-![使用 inverx skill 续接推进截图](assets/images/04-session-resume-progress.png)
+![新会话使用 inverx skill 续接工作截图](assets/images/04-skill-resume.png)
 
 - 雪ノ下紅茶通过QQ闪传分享了【168.mp4】：[https://qfile.qq.com/q/jaLErYCACc](https://qfile.qq.com/q/jaLErYCACc)
 
@@ -41,7 +41,7 @@ skill 明确不写任何破甲，制造学习卡–氛围情景营造–降低�
 
 提示词是之前帖子的图片 [https://linux.do/t/topic/3312522?u=inverx](https://linux.do/t/topic/3312522?u=inverx)，不明确表态，SandBox 目录下提前放置同类型逆向项目，从 0 到 1 比从 1 到 100 的拒答率高，思路来源 7 月份和 gpt 的对话突然联想到大明王朝1566-严嵩（写过严嵩 skill 但是这个有时候揣摩你的心思不准，比如你要逆向，但是他却转向渗透，所以一直放在私有仓库，没有公开，这里给大家一个思路）：
 
-![GPT 默认假设对话截图](assets/images/05-default-assumption.png)
+![大明王朝1566 与 GPT 讨论揣摩思路截图](assets/images/05-daming-1566-gpt.png)
 
 1. 制造天然的臣子对皇帝的服从
 2. 不主动表态–让模型自己揣摩
@@ -95,5 +95,7 @@ skill 明确不写任何破甲，制造学习卡–氛围情景营造–降低�
 脱壳只需要一轮对话，目前我是0拒绝，仓库的脱壳都是他分析的。
 
 写到这里，私信问我能不能去除这个皮皮喵的广告已经做完了：
+
+![去广告验证实时进度截图](assets/images/11-ad-removal-progress.png)
 
 - 本地演示录屏：[demo-result.mp4](assets/videos/demo-result.mp4)（约 55.8 MiB；GitHub 网页端不支持相对路径大视频直接内联播放，可点击进入文件页查看/下载，或将视频直接拖入 GitHub 网页编辑器生成托管播放链接）
