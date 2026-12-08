@@ -159,7 +159,7 @@ class RunningTrackBuilder:
         complete = (total_distance_m >= sel_distance_m) and (total_time_sec >= sel_run_time_s)
         un_complete_reason = 0 if complete else 10
         avg_step_freq = round(total_steps * 60.0 / total_time_sec) if total_time_sec > 0 else 165
-        speed_val = round((total_distance_m / total_time_sec) * 1000) if total_time_sec > 0 else 2600
+        speed_val = round((total_time_sec / 60.0) / (total_distance_m / 1000.0) * 1000) if total_time_sec > 0 and total_distance_m > 0 else 0
 
         # 1. 签名参数字典 (严格按照 7.3.92 规则)
         sign_map = {
